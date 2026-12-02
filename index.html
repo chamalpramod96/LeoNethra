@@ -329,8 +329,8 @@
   /* ---------- Joint project intro (shown after Launch, before the countdown) ---------- */
   .intro {
     position: absolute;
-    left: 40%;
-    width: 44%;
+    left: 39%;
+    width: 46%;
     top: 5%;
     bottom: 30%;
     display: flex;
@@ -350,41 +350,56 @@
     letter-spacing: .45em;
     text-transform: uppercase;
     color: var(--gold-2);
-    margin-bottom: 1.8cqw;
+    margin-bottom: 2.2cqw;
   }
 
-  .intro-club {
+  .intro-clubs {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 2cqw;
+  }
+
+  .club {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Each logo file has empty space around it: the box shows only the logo itself. */
+  .club-mark {
+    position: relative;
+    height: 13.5cqw;
+    overflow: hidden;
+    filter: drop-shadow(0 0 1.2cqw rgba(247, 201, 107, .22));
+  }
+  .club-mark img { position: absolute; height: auto; max-width: none; }
+  .club-mark.lions { aspect-ratio: 1059 / 727; }
+  .club-mark.lions img { width: 113.31%; left: -7.37%; top: -52.13%; }
+  .club-mark.leo { aspect-ratio: 998 / 1013; }
+  .club-mark.leo img { width: 120.24%; left: -10.12%; top: -24.38%; }
+
+  .club-name {
+    margin-top: 1.4cqw;
     font-family: 'Cinzel', Georgia, serif;
     font-weight: 700;
-    font-size: 2.7cqw;
-    line-height: 1.2;
-    letter-spacing: .03em;
+    font-size: 1.35cqw;
+    letter-spacing: .04em;
     white-space: nowrap;
-    background: linear-gradient(180deg, #fffaf0 0%, var(--gold-2) 60%, var(--gold-3) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    filter: drop-shadow(0 0 1.2cqw rgba(247, 201, 107, .35));
+    color: #fff;
+    text-shadow: 0 0 1cqw rgba(0, 0, 0, .6);
   }
 
   .intro-amp {
+    align-self: center;
+    margin-bottom: 2.8cqw;            /* centre it on the logos, not the names */
     font-family: 'Cinzel', Georgia, serif;
-    font-size: 2.2cqw;
+    font-size: 2.6cqw;
     line-height: 1;
     color: var(--gold-2);
-    margin: .9cqw 0;
-    display: flex;
-    align-items: center;
-    gap: 1.2cqw;
+    filter: drop-shadow(0 0 .8cqw rgba(247, 201, 107, .45));
   }
-  .intro-amp::before,
-  .intro-amp::after {
-    content: "";
-    width: 4cqw;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--gold-2));
-  }
-  .intro-amp::after { transform: scaleX(-1); }
 
   .intro-note {
     margin-top: 2cqw;
@@ -421,15 +436,18 @@
     filter: none;
     transition: opacity .3s ease, transform .3s ease, filter .3s ease, visibility 0s;
   }
-  .is-intro .intro > * {
+  .is-intro .intro-eyebrow,
+  .is-intro .club,
+  .is-intro .intro-amp,
+  .is-intro .intro-note {
     opacity: 0;
     animation: rise .9s cubic-bezier(.2, .7, .2, 1) forwards;
   }
-  .is-intro .intro > :nth-child(1) { animation-delay: .45s; }
-  .is-intro .intro > :nth-child(2) { animation-delay: .7s; }
-  .is-intro .intro > :nth-child(3) { animation-delay: .95s; }
-  .is-intro .intro > :nth-child(4) { animation-delay: 1.15s; }
-  .is-intro .intro > :nth-child(5) { animation-delay: 1.45s; }
+  .is-intro .intro-eyebrow           { animation-delay: .45s; }
+  .is-intro .club:first-child        { animation-delay: .7s; }
+  .is-intro .intro-amp               { animation-delay: .95s; }
+  .is-intro .club:last-child         { animation-delay: 1.15s; }
+  .is-intro .intro-note              { animation-delay: 1.5s; }
 
   .is-started .dim { opacity: 1; }
   .is-started .fs-btn { opacity: 0; pointer-events: none; }
@@ -480,9 +498,17 @@
 
   <section class="intro" aria-hidden="true">
     <p class="intro-eyebrow">A Joint Project of</p>
-    <p class="intro-club">Lions Club of Moratuwa</p>
-    <p class="intro-amp">&amp;</p>
-    <p class="intro-club">Leo Club of Moratuwa</p>
+    <div class="intro-clubs">
+      <figure class="club">
+        <div class="club-mark lions"><img src="assets/lions-50.webp" alt=""></div>
+        <figcaption class="club-name">Lions Club of Moratuwa</figcaption>
+      </figure>
+      <span class="intro-amp">&amp;</span>
+      <figure class="club">
+        <div class="club-mark leo"><img src="assets/leo-badge.webp" alt=""></div>
+        <figcaption class="club-name">Leo Club of Moratuwa</figcaption>
+      </figure>
+    </div>
     <p class="intro-note">Together, we serve</p>
   </section>
 
@@ -506,7 +532,7 @@
   </section>
 
   <footer class="partners">
-    <img src="assets/partner-logos.png" alt="Lions Club of Moratuwa, Leo Club of Moratuwa, Lions International, Leo District 306 D1">
+    <img src="assets/partner-logos.png?v=2" alt="Lions Club of Moratuwa, Leo Club of Moratuwa, Lions International, Leo District 306 D1">
   </footer>
 
   <div class="flash"></div>
